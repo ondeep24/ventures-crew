@@ -19,6 +19,25 @@ export type RadioSession = {
 
 export const radioSessions: RadioSession[] = [
   {
+    id: "CR.005",
+    slug: "wasembo-afro-tech-mix",
+    title: "Afro Tech Mix",
+    artist: "WASEMBO",
+    genre: "Afro Tech",
+    year: 2026,
+    description:
+      "WASEMBO returns to the Crew Radio frequency with an Afro Tech selection for the independent mix series.",
+    context: "Crew Radio · Independent mix series",
+    artwork: "/images/radio/cr-005-cover.webp",
+    youtubeVideoId: "L-NEEAKbRc8",
+    hearthisUrl: "https://hearthis.at/venturescrew/wasembo-crew-radio-005/",
+    hearthisEmbedUrl:
+      "https://app.hearthis.at/embed/14777012/transparent_black/?style=2&block_size=2&block_space=1&background=1&waveform=0&cover=0",
+    hearthisEmbedHeight: 150,
+    status: "published",
+    rightsStatus: "cleared",
+  },
+  {
     id: "CR.004",
     slug: "wasembo-deeper-with-house",
     title: "Deeper with House",

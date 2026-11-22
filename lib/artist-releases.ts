@@ -10,6 +10,15 @@ export type ArtistRelease = {
 export const artistReleases: ArtistRelease[] = [
   {
     artist: "WASEMBO",
+    title: "Bare with Me",
+    format: "Single · Out now",
+    story:
+      "WASEMBO’s latest single is out now. Follow the official smart link to choose a platform and listen.",
+    href: "https://share.amuse.io/track/wasembo-bare-with-me",
+    linkLabel: "Listen to the single",
+  },
+  {
+    artist: "WASEMBO",
     title: "The Midnight Groove",
     format: "Album · Out now",
     story:
