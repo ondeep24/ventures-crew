@@ -29,19 +29,19 @@ export function ArtistReleases() {
             className="flex w-[88%] max-w-[36rem] shrink-0 snap-start overflow-hidden border border-[var(--line)] bg-[var(--cream)]"
           >
             {release.artwork ? (
-              <div className="relative aspect-[0.82] w-[40%] shrink-0 bg-[var(--acid)] sm:w-[42%]">
+              <div className="relative aspect-square w-[40%] shrink-0 self-start bg-[var(--cream)] sm:w-[42%]">
                 <Image
                   src={release.artwork}
                   alt={release.artworkAlt ?? `${release.artist} — ${release.title} artwork`}
                   fill
-                  sizes="(min-width: 768px) 16vw, 36vw"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
+                  sizes="(min-width: 768px) 20vw, 38vw"
+                  className="object-contain"
                 />
               </div>
             ) : (
-              <div className="relative flex aspect-[0.82] w-[40%] shrink-0 flex-col justify-between overflow-hidden bg-[var(--acid)] p-4 sm:w-[42%] sm:p-6">
+              <div className="relative flex aspect-square w-[40%] shrink-0 flex-col justify-between overflow-hidden bg-[var(--acid)] p-4 sm:w-[42%] sm:p-6">
                 <span className="text-[10px] font-black uppercase tracking-[0.14em]">0{index + 1}</span>
-                <span className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.8] tracking-[-0.08em]">
+                <span className="break-words text-[clamp(1.5rem,4vw,3rem)] font-black leading-[0.84] tracking-[-0.07em]">
                   {release.title.toUpperCase()}.
                 </span>
               </div>
@@ -49,13 +49,13 @@ export function ArtistReleases() {
 
             <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
               <div>
-                <div className="text-[9px] font-black uppercase tracking-[0.12em] text-[var(--muted)] sm:text-[10px]">
+                <div className="break-words text-[9px] font-black uppercase tracking-[0.1em] text-[var(--muted)] sm:text-[10px]">
                   {release.artist} / {release.format}
                 </div>
-                <h4 className="mt-5 text-[clamp(1.8rem,4vw,3rem)] font-black leading-[0.86] tracking-[-0.07em]">
+                <h4 className="mt-4 break-words text-[clamp(1.35rem,3vw,2.5rem)] font-black leading-[0.9] tracking-[-0.06em]">
                   {release.title.toUpperCase()}.
                 </h4>
-                <p className="mt-5 text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
+                <p className="mt-4 text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
                   The release story
                 </p>
                 <p className="editorial-copy mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -66,7 +66,7 @@ export function ArtistReleases() {
                 href={release.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group mt-5 inline-flex w-fit items-center gap-3 border border-[var(--foreground)] px-3 py-3 text-[9px] font-black uppercase tracking-[0.1em] transition-colors hover:bg-[var(--foreground)] hover:text-white sm:px-4"
+                className="group mt-5 inline-flex w-fit max-w-full flex-wrap items-center gap-2 border border-[var(--foreground)] px-2.5 py-3 text-[9px] font-black uppercase tracking-[0.08em] transition-colors hover:bg-[var(--foreground)] hover:text-white sm:gap-3 sm:px-4"
               >
                 {release.linkLabel}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
