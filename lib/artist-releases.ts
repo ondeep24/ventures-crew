@@ -3,6 +3,8 @@ export type ArtistRelease = {
   title: string;
   format: string;
   story: string;
+  artwork?: string;
+  artworkAlt?: string;
   href: string;
   linkLabel: string;
 };
@@ -12,6 +14,8 @@ export const artistReleases: ArtistRelease[] = [
     artist: "WASEMBO",
     title: "Bare with Me",
     format: "Single · Out now",
+    artwork: "/images/releases/wasembo-bare-with-me.webp",
+    artworkAlt: "WASEMBO — Bare with Me single artwork",
     story:
       "WASEMBO’s latest single is out now. Follow the official smart link to choose a platform and listen.",
     href: "https://share.amuse.io/track/wasembo-bare-with-me",

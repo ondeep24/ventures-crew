@@ -46,6 +46,23 @@ body {
   display: none;
 }
 
+.release-carousel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--line);
+}
+
+.release-carousel::-webkit-scrollbar {
+  height: 3px;
+}
+
+.release-carousel::-webkit-scrollbar-track {
+  background: var(--line);
+}
+
+.release-carousel::-webkit-scrollbar-thumb {
+  background: var(--muted);
+}
+
 a {
   color: inherit;
   text-decoration: none;

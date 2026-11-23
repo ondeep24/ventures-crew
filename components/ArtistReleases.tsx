@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { artistReleases } from "@/lib/artist-releases";
 
 export function ArtistReleases() {
   return (
-    <div className="px-6 py-20 md:px-12 md:py-24">
+    <div className="min-w-0 overflow-hidden px-6 py-20 md:px-12 md:py-24">
       <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--muted)]">
         Latest from the artists
       </div>
@@ -16,48 +17,68 @@ export function ArtistReleases() {
         the music and a direct path to listen.
       </p>
 
-      <div className="mt-10 space-y-5">
+      <div
+        aria-label="Artist releases"
+        className="release-carousel mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 pr-2 md:gap-5"
+        role="region"
+        tabIndex={0}
+      >
         {artistReleases.map((release, index) => (
           <article
             key={`${release.artist}-${release.title}`}
-            className="overflow-hidden border border-[var(--line)] bg-[var(--cream)]"
+            className="flex w-[88%] max-w-[36rem] shrink-0 snap-start overflow-hidden border border-[var(--line)] bg-[var(--cream)]"
           >
-            <div className="relative flex min-h-[240px] flex-col justify-between overflow-hidden bg-[var(--acid)] p-5 sm:min-h-[280px] sm:p-7">
-              <div className="relative z-10 flex items-center justify-between gap-4 text-[10px] font-black uppercase tracking-[0.14em]">
-                <span>{release.artist} / {release.format}</span>
-                <span>0{index + 1}</span>
+            {release.artwork ? (
+              <div className="relative aspect-[0.82] w-[40%] shrink-0 bg-[var(--acid)] sm:w-[42%]">
+                <Image
+                  src={release.artwork}
+                  alt={release.artworkAlt ?? `${release.artist} — ${release.title} artwork`}
+                  fill
+                  sizes="(min-width: 768px) 16vw, 36vw"
+                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
+                />
               </div>
-              <h4 className="relative z-10 mt-12 max-w-lg text-[clamp(3.5rem,11vw,6.75rem)] font-black leading-[0.78] tracking-[-0.08em]">
-                {release.title.toUpperCase()}.
-              </h4>
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-32 -right-20 h-72 w-72 rounded-full border border-[var(--foreground)]/25 sm:-bottom-40 sm:-right-16 sm:h-96 sm:w-96"
-              />
-            </div>
+            ) : (
+              <div className="relative flex aspect-[0.82] w-[40%] shrink-0 flex-col justify-between overflow-hidden bg-[var(--acid)] p-4 sm:w-[42%] sm:p-6">
+                <span className="text-[10px] font-black uppercase tracking-[0.14em]">0{index + 1}</span>
+                <span className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.8] tracking-[-0.08em]">
+                  {release.title.toUpperCase()}.
+                </span>
+              </div>
+            )}
 
-            <div className="p-5 sm:p-7">
-              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
-                The release story
-              </p>
-              <p className="editorial-copy mt-3 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
-                {release.story}
-              </p>
+            <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+              <div>
+                <div className="text-[9px] font-black uppercase tracking-[0.12em] text-[var(--muted)] sm:text-[10px]">
+                  {release.artist} / {release.format}
+                </div>
+                <h4 className="mt-5 text-[clamp(1.8rem,4vw,3rem)] font-black leading-[0.86] tracking-[-0.07em]">
+                  {release.title.toUpperCase()}.
+                </h4>
+                <p className="mt-5 text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
+                  The release story
+                </p>
+                <p className="editorial-copy mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+                  {release.story}
+                </p>
+              </div>
               <a
                 href={release.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group mt-6 inline-flex items-center gap-4 border border-[var(--foreground)] px-5 py-4 text-[10px] font-black uppercase tracking-[0.12em] transition-colors hover:bg-[var(--foreground)] hover:text-white"
+                className="group mt-5 inline-flex w-fit items-center gap-3 border border-[var(--foreground)] px-3 py-3 text-[9px] font-black uppercase tracking-[0.1em] transition-colors hover:bg-[var(--foreground)] hover:text-white sm:px-4"
               >
                 {release.linkLabel}
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
               </a>
             </div>
           </article>
         ))}
       </div>
+
+      <p className="mt-2 text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
+        Scroll to explore the releases <span aria-hidden="true">→</span>
+      </p>
     </div>
   );
 }

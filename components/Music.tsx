@@ -6,7 +6,7 @@ export function Music() {
   return (
     <section
       id="music"
-      className="grid min-h-[540px] border-b border-[var(--line)] md:grid-cols-2"
+      className="grid min-h-[540px] min-w-0 border-b border-[var(--line)] md:grid-cols-2"
     >
       {/* Left Side - Ventures Music */}
       <div className="relative overflow-hidden px-6 py-20 text-white md:px-12 md:py-24">
