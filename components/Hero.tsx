@@ -7,8 +7,8 @@ export function Hero() {
 
   return (
     <section className="grid min-h-[78vh] scroll-mt-24 border-b border-[var(--line)] lg:grid-cols-[1.25fr_.75fr]">
-      <div className="relative flex min-h-[65vh] flex-col justify-between overflow-hidden bg-[var(--dark)] px-6 py-16 text-white md:px-12 md:py-20 xl:py-28">
-        <div className="relative z-10 flex items-center justify-between gap-5">
+      <div className="group relative flex min-h-[65vh] flex-col justify-between overflow-hidden bg-[var(--dark)] px-6 py-16 text-white md:px-12 md:py-20 xl:py-28">
+        <div className="relative z-10 flex items-center justify-between gap-5" data-reveal="up">
           <span className="text-[11px] font-black uppercase tracking-[0.2em]">
             Culture · Music · Experiences
           </span>
@@ -22,7 +22,7 @@ export function Hero() {
           />
         </div>
 
-        <h1 className="relative z-10 max-w-5xl text-[clamp(2.4rem,11.8vw,7.5rem)] font-black leading-[0.78] tracking-[-0.085em] lg:text-[clamp(4rem,7vw,7rem)]">
+        <h1 className="hero-type relative z-10 max-w-5xl text-[clamp(2.4rem,11.8vw,7.5rem)] font-black leading-[0.78] tracking-[-0.085em] lg:text-[clamp(4rem,7vw,7rem)]" data-reveal="up">
           THE IDEA
           <br />
           WAS NEVER
@@ -30,7 +30,7 @@ export function Hero() {
           FOR THE CROWD.
         </h1>
 
-        <p className="relative z-10 max-w-xl text-sm leading-relaxed md:text-base">
+        <p className="relative z-10 max-w-xl text-sm leading-relaxed md:text-base" data-reveal="up">
           Ventures Crew is an independent South African culture platform
           built around music, people, experiences and the stories that
           happen between them.
@@ -38,7 +38,11 @@ export function Hero() {
 
         <div
           aria-hidden="true"
-          className="absolute -bottom-32 -right-32 h-[45vw] w-[45vw] rounded-full bg-[var(--acid)] md:-bottom-20 md:-right-20 md:h-48 md:w-48"
+          className="hero-orbit absolute -bottom-32 -right-32 h-[45vw] w-[45vw] rounded-full bg-[var(--acid)] md:-bottom-20 md:-right-20 md:h-48 md:w-48"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-orbit-ring absolute -bottom-[22vw] -right-[18vw] h-[58vw] w-[58vw] rounded-full border border-white/20 md:-bottom-40 md:-right-36 md:h-[25rem] md:w-[25rem]"
         />
       </div>
 
@@ -48,9 +52,10 @@ export function Hero() {
             New / Crew Radio
           </div>
           {latestSession && (
-            <Link
+          <Link
               href={`/radio/${latestSession.slug}`}
-              className="group mt-4 flex items-center gap-4"
+            className="group mt-4 flex items-center gap-4"
+            data-reveal="up"
             >
               <Image
                 src={latestSession.artwork}
@@ -58,7 +63,7 @@ export function Hero() {
                 width={1254}
                 height={1254}
                 sizes="88px"
-                className="h-[88px] w-[88px] shrink-0 object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="h-[88px] w-[88px] shrink-0 object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               <span className="min-w-0">
                 <span className="block text-[10px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
@@ -99,9 +104,10 @@ export function Hero() {
 
         <a
           href="#archive-latest"
-          className="w-fit border border-[var(--foreground)] bg-transparent px-5 py-4 text-[11px] font-black uppercase tracking-[0.12em] text-[var(--foreground)] transition-colors hover:bg-[var(--foreground)] hover:text-white"
+          className="group flex w-fit items-center gap-3 border border-[var(--foreground)] bg-transparent px-5 py-4 text-[11px] font-black uppercase tracking-[0.12em] text-[var(--foreground)] transition-[background-color,color,transform] duration-300 hover:translate-x-1 hover:bg-[var(--foreground)] hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+          data-reveal="up"
         >
-          View latest experience →
+          View latest experience <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

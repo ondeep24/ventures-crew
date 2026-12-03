@@ -1,7 +1,24 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
 import { artistReleases } from "@/lib/artist-releases";
 
 export function ArtistReleases() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const moveCarousel = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    carousel.scrollBy({
+      left: direction * carousel.clientWidth * 0.84,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  };
+
   return (
     <div className="min-w-0 overflow-hidden px-6 py-20 md:px-12 md:py-24">
       <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--muted)]">
@@ -17,15 +34,44 @@ export function ArtistReleases() {
         the music and a direct path to listen.
       </p>
 
+      <div className="mt-8 flex items-center justify-between border-t border-[var(--line)] pt-4">
+        <span className="text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
+          Browse latest releases
+        </span>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label="Previous releases"
+            aria-controls="artist-release-list"
+            onClick={() => moveCarousel(-1)}
+            className="grid h-10 w-10 place-items-center border border-[var(--line)] transition-colors hover:bg-[var(--foreground)] hover:text-white"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            aria-label="Next releases"
+            aria-controls="artist-release-list"
+            onClick={() => moveCarousel(1)}
+            className="grid h-10 w-10 place-items-center border border-[var(--line)] transition-colors hover:bg-[var(--foreground)] hover:text-white"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
       <div
+        id="artist-release-list"
         aria-label="Artist releases"
-        className="release-carousel mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 pr-2 md:gap-5"
+        ref={carouselRef}
+        className="release-carousel mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 pr-2 md:gap-5"
         role="region"
         tabIndex={0}
       >
         {artistReleases.map((release, index) => (
           <article
             key={`${release.artist}-${release.title}`}
+            data-reveal="image"
             className="flex w-[88%] max-w-[36rem] shrink-0 snap-start overflow-hidden border border-[var(--line)] bg-[var(--cream)]"
           >
             {release.artwork ? (
@@ -76,8 +122,8 @@ export function ArtistReleases() {
         ))}
       </div>
 
-      <p className="mt-2 text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
-        Scroll to explore the releases <span aria-hidden="true">→</span>
+      <p className="mt-2 text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)] md:hidden">
+        Swipe to explore releases <span aria-hidden="true">→</span>
       </p>
     </div>
   );

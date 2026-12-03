@@ -32,7 +32,7 @@ export function Lifestyle() {
               <Link
                 key={world.label}
                 href={world.href}
-                className="group flex items-center justify-between gap-3 border-b border-[var(--line)] py-4 transition-colors hover:bg-[var(--acid)]/30 sm:gap-5 sm:px-3"
+                className="group flex items-center justify-between gap-3 border-b border-[var(--line)] py-4 transition-[background-color,padding] duration-300 hover:bg-[var(--acid)]/30 sm:gap-5 sm:px-3"
               >
                 <span className="text-[10px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
                   0{index + 1}
@@ -95,7 +95,7 @@ export function Lifestyle() {
 
         <div
           aria-hidden="true"
-          className="absolute -bottom-36 -right-28 h-[26rem] w-[26rem] rounded-full border border-[var(--acid)]/30 md:-bottom-48 md:-right-40 md:h-[36rem] md:w-[36rem]"
+          className="hero-orbit-ring absolute -bottom-36 -right-28 h-[26rem] w-[26rem] rounded-full border border-[var(--acid)]/30 md:-bottom-48 md:-right-40 md:h-[36rem] md:w-[36rem]"
         />
       </article>
     </section>

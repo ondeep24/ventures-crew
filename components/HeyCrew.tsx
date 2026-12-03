@@ -39,8 +39,8 @@ export function HeyCrew() {
       {/* Event cards */}
       <div className="grid gap-4 md:grid-cols-3">
         {/* Latest confirmed experience */}
-        <article className="overflow-hidden border border-[var(--line)] bg-[var(--cream)]">
-          <div className="relative h-[220px] overflow-hidden">
+        <article className="group overflow-hidden border border-[var(--line)] bg-[var(--cream)]" data-reveal="image">
+          <div className="relative h-[250px] overflow-hidden md:h-[300px]">
             <a
               href="https://www.facebook.com/media/set/?set=a.1591153375927283&type=3"
               target="_blank"
@@ -54,8 +54,12 @@ export function HeyCrew() {
                 width={6240}
                 height={4160}
                 sizes="(min-width: 768px) 33vw, 100vw"
-                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04] motion-reduce:transition-none motion-reduce:hover:scale-100"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
+              <span className="absolute bottom-4 left-4 text-[9px] font-black uppercase tracking-[0.15em] text-white">
+                01 / Open album ↗
+              </span>
             </a>
           </div>
 
@@ -72,8 +76,8 @@ export function HeyCrew() {
         </article>
 
          {/* Navigator */}
-        <article className="overflow-hidden border border-[var(--line)] bg-[var(--cream)]">
-          <div className="relative h-[220px] overflow-hidden">
+        <article className="group overflow-hidden border border-[var(--line)] bg-[var(--cream)]" data-reveal="image">
+          <div className="relative h-[250px] overflow-hidden md:h-[300px]">
             <a
               href="https://www.facebook.com/media/set/?set=a.1606063757769578&type=3"
               target="_blank"
@@ -87,8 +91,12 @@ export function HeyCrew() {
                 width={6960}
                 height={4640}
                 sizes="(min-width: 768px) 33vw, 100vw"
-                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04] motion-reduce:transition-none motion-reduce:hover:scale-100"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
+              <span className="absolute bottom-4 left-4 text-[9px] font-black uppercase tracking-[0.15em] text-white">
+                02 / Open album ↗
+              </span>
             </a>
           </div>
 
@@ -104,7 +112,7 @@ export function HeyCrew() {
         </article>
 
         {/* MusiholiQ */}
-        <article className="overflow-hidden border border-[var(--line)] bg-[var(--cream)]">
+        <article className="group overflow-hidden border border-[var(--line)] bg-[var(--cream)]" data-reveal="image">
           <div className="relative h-[220px] overflow-hidden">
             <Image
               src="/images/events/musiholiq-2025.jpg"
@@ -112,7 +120,7 @@ export function HeyCrew() {
               width={5469}
               height={3795}
               sizes="(min-width: 768px) 33vw, 100vw"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
 

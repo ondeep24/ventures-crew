@@ -34,14 +34,14 @@ export function Stories() {
           </Link>
         </div>
 
-        <figure className="relative overflow-hidden bg-[var(--dark)]">
+        <figure className="group relative overflow-hidden bg-[var(--dark)]" data-reveal="image">
           <Image
             src="/images/stories/thecrew.jpg"
             alt="Ventures Crew members at the Olefied Khetha and Navigator Gcwensa event"
             width={5481}
             height={4357}
             sizes="(min-width: 768px) 62vw, 100vw"
-            className="h-[320px] w-full object-cover sm:h-[420px] md:h-[520px]"
+            className="h-[320px] w-full object-cover transition-transform duration-[1000ms] group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:h-[420px] md:h-[520px]"
           />
           <figcaption className="absolute bottom-0 left-0 max-w-full bg-[var(--acid)] px-4 py-3 text-[10px] font-black uppercase tracking-[0.12em] sm:px-5">
             The people behind the experience · 2025
@@ -54,7 +54,8 @@ export function Stories() {
           <Link
             key={chapter.title}
             href={chapter.href}
-            className="group grid gap-2 border-b border-[var(--line)] py-4 transition-colors hover:bg-[var(--acid)]/30 sm:grid-cols-[0.65fr_1.5fr_auto] sm:items-center sm:gap-5 sm:px-3"
+            data-reveal="up"
+            className="group grid gap-2 border-b border-[var(--line)] py-4 transition-[background-color,padding] duration-300 hover:bg-[var(--acid)]/30 sm:grid-cols-[0.65fr_1.5fr_auto] sm:items-center sm:gap-5 sm:px-3"
           >
             <span className="text-[10px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
               {chapter.year} / 0{index + 1}

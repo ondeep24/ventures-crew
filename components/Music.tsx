@@ -9,18 +9,18 @@ export function Music() {
       className="grid min-h-[540px] min-w-0 border-b border-[var(--line)] md:grid-cols-2"
     >
       {/* Left Side - Ventures Music */}
-      <div className="relative overflow-hidden px-6 py-20 text-white md:px-12 md:py-24">
+      <div className="group relative overflow-hidden px-6 py-20 text-white md:px-12 md:py-24" data-reveal="image">
         {/* Background image */}
         <Image
           src="/images/music/ventures-music.jpg"
           alt=""
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
 
         {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/45 to-black/20" />
 
         {/* Content over image */}
         <div className="relative z-10">

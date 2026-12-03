@@ -78,6 +78,7 @@ export function Archive() {
               return (
                 <li
                   key={year}
+                  data-reveal="up"
                   className="flex items-center justify-between border-b border-[var(--line)] py-3"
                 >
                   {target ? (
@@ -121,16 +122,17 @@ export function Archive() {
 
           <article
             id="archive-latest"
+            data-reveal="image"
             className="scroll-mt-24 mt-10 overflow-hidden border border-[var(--line)] bg-[var(--cream)]"
           >
-            <div className="relative">
+            <div className="group relative overflow-hidden">
               <Image
                 src="/images/events/heycrew-2026.jpg"
                 alt="Hey Crew 2026 at Mzobe's Guesthouse"
                 width={6240}
                 height={4160}
                 sizes="(min-width: 768px) 62vw, 100vw"
-                className="h-[300px] w-full object-cover md:h-[440px]"
+                className="h-[300px] w-full object-cover transition-transform duration-[1000ms] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:h-[440px]"
               />
               <div className="absolute left-4 top-4 bg-[var(--acid)] px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em]">
                 Latest experience · 2026
@@ -171,6 +173,7 @@ export function Archive() {
               <article
                 key={entry.id}
                 id={entry.id}
+                data-reveal="image"
                 className="scroll-mt-24 group"
               >
                 <div className="overflow-hidden bg-[var(--acid)]">
@@ -180,7 +183,7 @@ export function Archive() {
                     width={entry.width}
                     height={entry.height}
                     sizes="(min-width: 640px) 40vw, 100vw"
-                    className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:h-[260px]"
+                    className="h-[220px] w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:h-[260px]"
                   />
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-3 text-[10px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
