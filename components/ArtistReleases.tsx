@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { artistReleases } from "@/lib/artist-releases";
 
@@ -108,15 +109,26 @@ export function ArtistReleases() {
                   {release.story}
                 </p>
               </div>
-              <a
-                href={release.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group mt-5 inline-flex w-fit max-w-full flex-wrap items-center gap-2 border border-[var(--foreground)] px-2.5 py-3 text-[9px] font-black uppercase tracking-[0.08em] transition-colors hover:bg-[var(--foreground)] hover:text-white sm:gap-3 sm:px-4"
-              >
-                {release.linkLabel}
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
-              </a>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+                {release.storyHref ? (
+                  <Link
+                    href={release.storyHref}
+                    className="group inline-flex min-h-11 items-center gap-2 border-b border-[var(--foreground)] py-2 text-[9px] font-black uppercase tracking-[0.08em]"
+                  >
+                    Read the story
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
+                  </Link>
+                ) : null}
+                <a
+                  href={release.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 border border-[var(--foreground)] px-2.5 py-3 text-[9px] font-black uppercase tracking-[0.08em] transition-colors hover:bg-[var(--foreground)] hover:text-white sm:gap-3 sm:px-4"
+                >
+                  {release.linkLabel}
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
+                </a>
+              </div>
             </div>
           </article>
         ))}

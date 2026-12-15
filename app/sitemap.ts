@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/radio`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/stories`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/release-desk/lide-ibanga`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${siteUrl}/lifestyle/clothing`, changeFrequency: "monthly", priority: 0.6 },
   ];
 

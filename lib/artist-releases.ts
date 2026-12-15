@@ -7,9 +7,22 @@ export type ArtistRelease = {
   artworkAlt?: string;
   href: string;
   linkLabel: string;
+  storyHref?: string;
 };
 
 export const artistReleases: ArtistRelease[] = [
+  {
+    artist: "Dazzling Que × Nyamazane",
+    title: "Lide Ibanga",
+    format: "Single · Release Desk 001",
+    artwork: "/images/release-desk/lide-ibanga/lide-ibanga-artwork.jpg",
+    artworkAlt: "Lide Ibanga single artwork by Dazzling Que and Nyamazane",
+    story:
+      "A meeting on campus, years of searching, and a song about finding the strength to keep going.",
+    href: "https://ditto.fm/lide-ibanga",
+    linkLabel: "Listen to the single",
+    storyHref: "/release-desk/lide-ibanga",
+  },
   {
     artist: "WASEMBO",
     title: "Bare with Me",
