@@ -6,8 +6,8 @@ export function Hero() {
   const latestSession = getPublicRadioSessions()[0];
 
   return (
-    <section className="grid min-h-[78vh] scroll-mt-24 border-b border-[var(--line)] lg:grid-cols-[1.25fr_.75fr]">
-      <div className="group relative flex min-h-[65vh] flex-col justify-between overflow-hidden bg-[var(--dark)] px-6 py-16 text-white md:px-12 md:py-20 xl:py-28">
+    <section className="grid scroll-mt-24 border-b border-[var(--line)] lg:grid-cols-[1.25fr_.75fr]">
+      <div className="group relative flex flex-col gap-9 overflow-hidden bg-[var(--dark)] px-6 py-12 text-white md:px-12 md:py-16">
         <div className="relative z-10 flex items-center justify-between gap-5" data-reveal="up">
           <span className="text-[11px] font-black uppercase tracking-[0.2em]">
             Culture · Music · Experiences
@@ -22,13 +22,13 @@ export function Hero() {
           />
         </div>
 
-        <h1 className="hero-type relative z-10 max-w-5xl text-[clamp(2.4rem,11.8vw,7.5rem)] font-black leading-[0.78] tracking-[-0.085em] lg:text-[clamp(4rem,7vw,7rem)]" data-reveal="up">
+        <h2 className="hero-type relative z-10 max-w-5xl text-[clamp(2.4rem,11.8vw,7.5rem)] font-black leading-[0.78] tracking-[-0.085em] lg:text-[clamp(4rem,7vw,7rem)]" data-reveal="up">
           THE IDEA
           <br />
           WAS NEVER
           <br />
           FOR THE CROWD.
-        </h1>
+        </h2>
 
         <p className="relative z-10 max-w-xl text-sm leading-relaxed md:text-base" data-reveal="up">
           Ventures Crew is an independent South African culture platform
@@ -46,7 +46,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="flex min-h-[420px] flex-col justify-between bg-[var(--acid)] px-6 py-12 md:px-12 md:py-16">
+      <div className="flex flex-col justify-center gap-6 bg-[var(--acid)] px-6 py-10 md:px-12 md:py-16">
         <div className="border-b border-[var(--foreground)]/20 pb-5">
           <div className="text-[10px] font-black uppercase tracking-[0.16em]">
             New / Crew Radio
@@ -80,35 +80,12 @@ export function Hero() {
           )}
         </div>
 
-        <div className="text-[11px] font-black uppercase tracking-[0.18em]">
-          Latest experience · Hey Crew
-        </div>
-
-        <div>
-          <div className="text-[clamp(5.5rem,24vw,13rem)] font-black leading-[0.75] tracking-[-0.08em] md:text-[clamp(6rem,9vw,9rem)]">
-            08
-            <br />
-            08
-          </div>
-
-          <h2 className="mt-8 text-3xl font-black tracking-[-0.04em]">
-            HEY CREW / 2026
-          </h2>
-
-          <p className="mt-2 text-xs leading-relaxed">
-            Mzobe&apos;s Guesthouse · Mkhambathini
-            <br />
-            12:00 — 01:00 · South Africa
-          </p>
-        </div>
-
-        <a
-          href="#archive-latest"
-          className="group flex w-fit items-center gap-3 border border-[var(--foreground)] bg-transparent px-5 py-4 text-[11px] font-black uppercase tracking-[0.12em] text-[var(--foreground)] transition-[background-color,color,transform] duration-300 hover:translate-x-1 hover:bg-[var(--foreground)] hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-x-0"
-          data-reveal="up"
+        <Link
+          href="/radio"
+          className="inline-flex min-h-11 w-fit items-center gap-3 border border-[var(--foreground)] px-5 py-3 text-[11px] font-black uppercase tracking-[0.12em] transition-colors hover:bg-[var(--foreground)] hover:text-white"
         >
-          View latest experience <span aria-hidden="true">→</span>
-        </a>
+          Explore Crew Radio <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

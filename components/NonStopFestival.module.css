@@ -1,0 +1,45 @@
+@media (prefers-reduced-motion: no-preference) {
+  .headline {
+    animation: type-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .subtitle {
+    animation: type-in 520ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .coverPhoto {
+    animation: photo-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .photo img {
+    transition: scale 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .arrow {
+    transition: transform 240ms ease-out;
+  }
+
+  .action:hover .arrow,
+  .action:focus-visible .arrow {
+    transform: translate(3px, 3px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .photo:hover img {
+      scale: 1.045;
+    }
+  }
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0.7;
+    transform: translateY(0.25em);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.08);
+  }
+}

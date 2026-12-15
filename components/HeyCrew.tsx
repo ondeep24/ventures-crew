@@ -65,7 +65,7 @@ export function HeyCrew() {
 
           <div className="p-5">
             <div className="text-[9px] font-black uppercase tracking-[0.14em] text-[var(--muted)]">
-              Latest experience
+              From the Hey Crew archive
             </div>
             <h3 className="mt-2 text-xl font-black tracking-[-0.04em]">Hey Crew 2026</h3>
 

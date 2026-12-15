@@ -135,7 +135,7 @@ export function Archive() {
                 className="h-[300px] w-full object-cover transition-transform duration-[1000ms] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:h-[440px]"
               />
               <div className="absolute left-4 top-4 bg-[var(--acid)] px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em]">
-                Latest experience · 2026
+                Hey Crew archive · 2026
               </div>
             </div>
             <div className="grid gap-6 p-5 md:grid-cols-[1fr_auto] md:items-end md:p-7">

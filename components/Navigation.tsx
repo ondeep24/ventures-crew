@@ -16,7 +16,7 @@ export function Navigation() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("");
   const [compact, setCompact] = useState(false);
-  const latestEventHref = pathname === "/" ? "#archive-latest" : "/#archive-latest";
+  const latestEventHref = pathname === "/" ? "#non-stop" : "/#non-stop";
 
   useEffect(() => {
     let frame = 0;
@@ -119,7 +119,7 @@ export function Navigation() {
               href={latestEventHref}
               className="rounded-full border border-[var(--foreground)] bg-transparent px-5 py-3 text-[var(--foreground)] transition-colors hover:bg-[var(--foreground)] hover:text-white"
             >
-              Latest event
+              Non Stop Festival
             </Link>
           </div>
 
@@ -176,7 +176,7 @@ export function Navigation() {
             onClick={() => setMenuOpen(false)}
             className="mt-4 inline-flex border border-[var(--foreground)] bg-transparent px-5 py-3 text-[10px] font-black uppercase tracking-[0.12em] text-[var(--foreground)] transition-colors hover:bg-[var(--foreground)] hover:text-white"
           >
-            View latest event ↗
+            Non Stop Festival ↗
           </Link>
         </nav>
       </header>
